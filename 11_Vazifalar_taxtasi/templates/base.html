@@ -1,0 +1,27 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vazifalar taxtasi</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="{% url 'home' %}"><span class="brand-icon" aria-hidden="true"></span>Vazifalar taxtasi</a>
+      <nav class="side-nav" aria-label="Asosiy menyu">
+        <a href="{% url 'home' %}">Taxta (SSR)</a>
+        <a href="{% url 'csr' %}">Taxta (CSR)</a>
+        <a href="{% url 'swagger' %}">Swagger</a>
+        <a href="{% url 'redoc' %}">Redoc</a>
+        <a href="/api/">API</a>
+        <a href="{% url 'admin:index' %}">Admin</a>
+      </nav>
+      <p class="side-note">Django REST Framework o'quv loyihasi</p>
+    </aside>
+    <main class="main">{% block content %}{% endblock %}</main>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

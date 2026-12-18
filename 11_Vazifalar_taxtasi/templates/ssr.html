@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <h1>Ochiq loyihalar taxtasi</h1>
+  <p class="note">Jamoa loyihalari, vazifalarni taqsimlash, holatini kuzatish va izohlar tizimi (kanban taxta). Bu sahifa <b>serverda</b> tayyorlangan (SSR): Django HTML'ni tayyor holda yuboradi. Bu yerda faqat ochiq loyihalar vazifalari ko'rinadi.</p>
+</section>
+<div class="board">
+  <section class="column todo">
+    <h2><span class="dot"></span>Bajarilishi kerak</h2>
+    {% for item in items %}{% if item.status == "todo" %}<article class="task p{{ item.priority }}">{% include "_card.html" %}</article>{% endif %}{% endfor %}
+  </section>
+  <section class="column doing">
+    <h2><span class="dot"></span>Jarayonda</h2>
+    {% for item in items %}{% if item.status == "doing" %}<article class="task p{{ item.priority }}">{% include "_card.html" %}</article>{% endif %}{% endfor %}
+  </section>
+  <section class="column done">
+    <h2><span class="dot"></span>Bajarildi</h2>
+    {% for item in items %}{% if item.status == "done" %}<article class="task p{{ item.priority }}">{% include "_card.html" %}</article>{% endif %}{% endfor %}
+  </section>
+</div>
+{% if not items %}<p class="empty">Hozircha ma'lumot yo'q. <code>python manage.py seed</code> buyrug'ini ishga tushiring.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+<p class="task-project">{{ item.project.title }}</p>
+<h3>{{ item.title }}</h3>
+<div class="task-meta">
+  <span class="chip">{{ item.get_priority_display }}</span>
+  {% if item.due_date %}<span class="chip">{{ item.due_date|date:"d.m.Y" }}</span>{% endif %}
+  <span class="avatar" title="{{ item.assignee.username|default:"Ijrochi yo'q" }}">{{ item.assignee.username|first|upper|default:"?" }}</span>
+</div>
